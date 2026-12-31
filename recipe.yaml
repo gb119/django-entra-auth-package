@@ -1,0 +1,47 @@
+schema_version: 1
+
+context:
+  version: "1.16.1"
+
+package:
+  name: django-entra-auth
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-entra-auth/django_entra_auth-${{ version }}.tar.gz
+  sha256: 4286e103153560044077eaf1329669bc2156835dc9338383a98f14e284dc523e
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python >=3.9
+    - hatchling
+    - pip
+  run:
+    - python >=3.9
+    - django >=4.2
+    - requests
+    - urllib3
+    - cryptography
+    - pyjwt
+
+tests:
+  - python:
+      imports:
+        - django_entra_auth
+      pip_check: true
+
+about:
+  summary: A Django authentication backend for Microsoft Entra ID
+  license: BSD-2-Clause
+  license_file: LICENSE
+  homepage: https://github.com/tnware/django-entra-auth
+  documentation: https://tnware.github.io/django-entra-auth
+
+extra:
+  recipe-maintainers:
+    - gb119
